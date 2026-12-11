@@ -110,6 +110,7 @@ class MornyePlayerActionsSheet extends ConsumerWidget {
     this.sleepTimerSubtitle,
     this.tempoSubtitle,
     this.volumeShown = true,
+    this.deleteShown = false,
     this.sendToDesktop,
     this.sendToPhoneHost = false,
     this.saveToPhone = false,
@@ -123,6 +124,9 @@ class MornyePlayerActionsSheet extends ConsumerWidget {
 
   /// Whether the player shows its volume slider, which the menu toggles.
   final bool volumeShown;
+
+  /// Whether the player shows its quick delete-song button, which the menu toggles.
+  final bool deleteShown;
 
   /// The paired desktop's name while this phone's song can go there.
   final String? sendToDesktop;
@@ -297,6 +301,15 @@ class MornyePlayerActionsSheet extends ConsumerWidget {
               volumeShown
                   ? CupertinoIcons.speaker_slash
                   : CupertinoIcons.speaker_2,
+            ),
+            _action(
+              context,
+              'deleteMode',
+              deleteShown
+                  ? context.l10n.nowPlayingHideDeleteButton
+                  : context.l10n.nowPlayingShowDeleteButton,
+              CupertinoIcons.trash,
+              selected: deleteShown,
             ),
             _action(
               context,

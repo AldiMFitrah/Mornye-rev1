@@ -8877,6 +8877,9 @@
   "nowPlayingOpenInExternalPlayer": "Buka di pemutar eksternal",
   "nowPlayingHideVolume": "Sembunyikan volume",
   "nowPlayingShowVolume": "Tampilkan volume",
+  "nowPlayingShowDeleteButton": "Aktifkan mode hapus",
+  "nowPlayingHideDeleteButton": "Matikan mode hapus",
+  "nowPlayingDeleteSongTooltip": "Hapus file lagu",
   "@nowPlayingOpenInExternalPlayer": {
     "description": "Menu item to open the current track in an external player"
   },

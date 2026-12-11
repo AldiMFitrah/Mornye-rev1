@@ -9851,6 +9851,18 @@
   "@nowPlayingShowVolume": {
     "description": "Now Playing menu item that brings the volume slider back to the player"
   },
+  "nowPlayingShowDeleteButton": "Enable delete mode",
+  "@nowPlayingShowDeleteButton": {
+    "description": "Now Playing menu item that shows the quick delete-song button on the player"
+  },
+  "nowPlayingHideDeleteButton": "Disable delete mode",
+  "@nowPlayingHideDeleteButton": {
+    "description": "Now Playing menu item that hides the quick delete-song button on the player"
+  },
+  "nowPlayingDeleteSongTooltip": "Delete song file",
+  "@nowPlayingDeleteSongTooltip": {
+    "description": "Tooltip for the quick delete-song button on the Now Playing screen"
+  },
   "nowPlayingTabPlayer": "Player",
   "@nowPlayingTabPlayer": {
     "description": "Tab label for the player view"

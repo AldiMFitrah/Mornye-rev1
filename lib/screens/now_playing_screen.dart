@@ -1778,6 +1778,7 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
     final sleepTimerSubtitle = _sleepTimerSubtitle(context, controller);
     final settings = ref.read(settingsProvider);
     final volumeShown = settings.playerShowVolume;
+    final deleteShown = settings.playerShowDelete;
     final kind = mediaKindOf(mediaItem);
     final tempoSubtitle = kind.isSpoken
         ? spokenTempoSummary(context.l10n, support: playbackTempoSupport.value)
@@ -1812,6 +1813,7 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
               sleepTimerSubtitle: sleepTimerSubtitle,
               tempoSubtitle: tempoSubtitle,
               volumeShown: volumeShown,
+              deleteShown: deleteShown,
               sendToDesktop: sendToDesktop,
               sendToPhoneHost: linkClient?.server.isPhone ?? false,
               saveToPhone: saveToPhone,
@@ -1920,6 +1922,17 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
                           onTap: () => Navigator.of(sheetContext).pop('volume'),
                         ),
                         SettingsItem(
+                          icon: deleteShown
+                              ? Icons.delete_forever_outlined
+                              : Icons.delete_outline,
+                          title: deleteShown
+                              ? sheetContext.l10n.nowPlayingHideDeleteButton
+                              : sheetContext.l10n.nowPlayingShowDeleteButton,
+                          trailing: const SizedBox.shrink(),
+                          onTap: () =>
+                              Navigator.of(sheetContext).pop('deleteMode'),
+                        ),
+                        SettingsItem(
                           icon: Icons.open_in_new,
                           title:
                               sheetContext.l10n.nowPlayingOpenInExternalPlayer,
@@ -2011,6 +2024,9 @@ class _NowPlayingScreenState extends ConsumerState<NowPlayingScreen> {
         break;
       case 'volume':
         ref.read(settingsProvider.notifier).setPlayerShowVolume(!volumeShown);
+        break;
+      case 'deleteMode':
+        ref.read(settingsProvider.notifier).setPlayerShowDelete(!deleteShown);
         break;
       case 'external':
         await _openExternally(source);

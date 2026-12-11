@@ -682,6 +682,10 @@ class AppSettings {
   /// Whether the phone Now Playing screen shows its volume slider.
   final bool playerShowVolume;
 
+  /// Whether the Now Playing screen shows the quick delete-song button.
+  /// Off by default so tracks cannot be deleted accidentally.
+  final bool playerShowDelete;
+
   /// Whether the Now Playing screen shows the synced line being sung under
   /// the track title. Off by default; Lyrics settings turns it on.
   final bool playerShowLyricSnippet;
@@ -898,6 +902,7 @@ class AppSettings {
     this.playerShowPronunciation = true,
     this.playerShowTranslation = true,
     this.playerShowVolume = true,
+    this.playerShowDelete = false,
     this.playerShowLyricSnippet = false,
     this.playerLyricSnippetTranslation = false,
   });
@@ -1137,6 +1142,7 @@ class AppSettings {
     bool? playerShowPronunciation,
     bool? playerShowTranslation,
     bool? playerShowVolume,
+    bool? playerShowDelete,
     bool? playerShowLyricSnippet,
     bool? playerLyricSnippetTranslation,
   }) {
@@ -1410,6 +1416,7 @@ class AppSettings {
       playerShowTranslation:
           playerShowTranslation ?? this.playerShowTranslation,
       playerShowVolume: playerShowVolume ?? this.playerShowVolume,
+      playerShowDelete: playerShowDelete ?? this.playerShowDelete,
       playerShowLyricSnippet:
           playerShowLyricSnippet ?? this.playerShowLyricSnippet,
       playerLyricSnippetTranslation:

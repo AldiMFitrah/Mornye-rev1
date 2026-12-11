@@ -13,6 +13,7 @@ import 'package:mornye/utils/adaptive_layout.dart';
 import 'package:mornye/utils/playback_seek_preview.dart';
 import 'package:mornye/widgets/player_artwork.dart';
 import 'package:mornye/widgets/player_compact_bar.dart';
+import 'package:mornye/widgets/player_delete_button.dart';
 import 'package:mornye/widgets/player_fitted_pane.dart';
 import 'package:mornye/widgets/player_gesture_regions.dart';
 import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
@@ -504,6 +505,10 @@ class MaterialPlayerLayout extends StatelessWidget {
                               ),
                           ],
                         ),
+                      ),
+                      PlayerDeleteButton(
+                        mediaItem: mediaItem,
+                        compact: compact,
                       ),
                     ],
                   ),

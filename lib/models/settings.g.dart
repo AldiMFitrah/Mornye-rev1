@@ -323,6 +323,7 @@ AppSettings _$AppSettingsFromJson(Map<String, dynamic> json) => AppSettings(
   playerShowPronunciation: json['playerShowPronunciation'] as bool? ?? true,
   playerShowTranslation: json['playerShowTranslation'] as bool? ?? true,
   playerShowVolume: json['playerShowVolume'] as bool? ?? true,
+  playerShowDelete: json['playerShowDelete'] as bool? ?? false,
   playerShowLyricSnippet: json['playerShowLyricSnippet'] as bool? ?? false,
   playerLyricSnippetTranslation:
       json['playerLyricSnippetTranslation'] as bool? ?? false,
@@ -529,6 +530,7 @@ Map<String, dynamic> _$AppSettingsToJson(
   'playerShowPronunciation': instance.playerShowPronunciation,
   'playerShowTranslation': instance.playerShowTranslation,
   'playerShowVolume': instance.playerShowVolume,
+  'playerShowDelete': instance.playerShowDelete,
   'playerShowLyricSnippet': instance.playerShowLyricSnippet,
   'playerLyricSnippetTranslation': instance.playerLyricSnippetTranslation,
 };

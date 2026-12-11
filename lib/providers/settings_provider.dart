@@ -1414,6 +1414,9 @@ class SettingsNotifier extends Notifier<AppSettings> {
   void setPlayerShowVolume(bool visible) =>
       _commit(state.copyWith(playerShowVolume: visible));
 
+  void setPlayerShowDelete(bool visible) =>
+      _commit(state.copyWith(playerShowDelete: visible));
+
   void setPlayerShowLyricSnippet(bool visible) =>
       _commit(state.copyWith(playerShowLyricSnippet: visible));
 

@@ -18,6 +18,7 @@ import 'package:mornye/widgets/mornye_player_queue.dart';
 import 'package:mornye/widgets/player_volume_control.dart';
 import 'package:mornye/widgets/overflow_marquee.dart';
 import 'package:mornye/widgets/player_artwork.dart';
+import 'package:mornye/widgets/player_delete_button.dart';
 import 'package:mornye/widgets/player_gesture_regions.dart';
 import 'package:mornye/widgets/player_kinds/player_kind_state.dart';
 import 'package:mornye/widgets/player_kinds/player_kind_widgets.dart';
@@ -712,6 +713,10 @@ class MornyePlayerLayout extends ConsumerWidget {
                       },
                     ),
                   ),
+                ),
+                PlayerDeleteButton(
+                  mediaItem: mediaItem,
+                  compact: settledCompact,
                 ),
                 Transform.scale(
                   scale: iconScale,
